@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Contato | Coca-Cola</title>
+</head>
+<body>
+    <section class="page">
+        <div class="circle"></div>
+        <header>
+            <a href="index.html">
+                <img src="img/logo.png" alt="Coca-Cola" class="logo">
+            </a>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="produtos.html">Produtos</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="contato.html" class="active" aria-current="page">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="page-title">
+                <h2>FALE <span>CONOSCO</span></h2>
+                <p>Tem uma dúvida, sugestão ou elogio? Mande sua mensagem.</p>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+                <label>
+                    Nome
+                    <input type="text" name="nome" required>
+                </label>
+                <label>
+                    E-mail
+                    <input type="email" name="email" required>
+                </label>
+                <label class="full">
+                    Mensagem
+                    <textarea name="mensagem" rows="5" required></textarea>
+                </label>
+                <button type="submit" class="btn">ENVIAR MENSAGEM</button>
+                <p class="form-msg" id="form-msg" role="status"></p>
+            </form>
+        </main>
+
+        <ul class="icons">
+            <li><a href="#"><img src="img/facebook.png" alt="Facebook"></a></li>
+            <li><a href="#"><img src="img/instagram.png" alt="Instagram"></a></li>
+            <li><a href="#"><img src="img/twitter.png" alt="Twitter"></a></li>
+        </ul>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>

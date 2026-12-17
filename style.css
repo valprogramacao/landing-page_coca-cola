@@ -388,3 +388,280 @@ header .navigation li a:hover {
         margin-bottom: -30px;
     }
 }
+
+
+/* =========================================================
+   PÁGINAS INTERNAS (produtos.html, sobre.html, contato.html)
+   Mesmo visual da home: fundo escuro, círculo vermelho,
+   header e ícones. O conteúdo fica em coluna e pode rolar.
+   ========================================================= */
+
+/* link da página atual fica vermelho no menu */
+header .navigation li a.active {
+    color: #e51e2a;
+}
+
+/* botão vermelho reaproveitável */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #e51e2a;
+    color: #fff;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.btn:hover {
+    transform: translateY(-10px);
+}
+
+section.page {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 160px 100px 140px;
+}
+
+/* nas páginas longas o círculo fica preso na tela, sem crescer junto */
+section.page .circle {
+    position: fixed;
+}
+
+.page-content {
+    position: relative;
+    width: 100%;
+}
+
+.page-title h2 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.page-title h2 span {
+    color: #e51e2a;
+    font-size: 1.6em;
+    display: block;
+}
+
+.page-title p {
+    color: #fff;
+    font-size: 15px;
+    max-width: 600px;
+}
+
+.page-actions {
+    margin-top: 50px;
+}
+
+/* ---------- Produtos ---------- */
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.product {
+    background: rgba(34, 34, 34, 0.9);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    color: #fff;
+    transition: 0.3s ease-in-out;
+}
+
+.product:hover {
+    transform: translateY(-10px);
+    background: #2a2a2a;
+}
+
+.product-img {
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.product-img img {
+    max-height: 100%;
+    max-width: 100%;
+}
+
+.product h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.product p {
+    font-size: 14px;
+    color: #ccc;
+}
+
+/* ---------- Sobre ---------- */
+.about {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.about-text {
+    max-width: 650px;
+}
+
+.about-text > p {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.about-img img {
+    height: 420px;
+    width: auto;
+    transform: rotate(10deg);
+}
+
+.stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 30px;
+    list-style: none;
+}
+
+.stats li {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+}
+
+.stats strong {
+    font-size: 2rem;
+    color: #e51e2a;
+    line-height: 1.2;
+}
+
+.stats span {
+    font-size: 13px;
+    color: #ccc;
+}
+
+/* ---------- Contato ---------- */
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 700px;
+    margin-top: 40px;
+}
+
+.contact-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.contact-form .full {
+    grid-column: 1 / -1;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px 18px;
+    border: 2px solid #333;
+    border-radius: 20px;
+    background: #222;
+    color: #fff;
+    font-size: 15px;
+    resize: vertical;
+    transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #e51e2a;
+}
+
+.contact-form .btn {
+    justify-self: start;
+    margin-top: 10px;
+}
+
+.form-msg {
+    grid-column: 1 / -1;
+    color: #fff;
+    font-size: 15px;
+}
+
+/* ---------- Responsivo das páginas internas ---------- */
+@media (max-width: 1200px) {
+    section.page {
+        padding: 160px 50px 140px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    section.page {
+        padding: 160px 50px 60px;
+    }
+
+    .about {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+
+    .about-img {
+        align-self: center;
+    }
+
+    .about-img img {
+        height: 260px;
+    }
+}
+
+@media (max-width: 700px) {
+    section.page {
+        padding: 120px 30px 50px;
+    }
+
+    .page-title h2 {
+        font-size: 1.5em;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 25px;
+    }
+
+    .stats strong {
+        font-size: 1.5rem;
+    }
+
+    .contact-form {
+        grid-template-columns: 1fr;
+    }
+
+    .page-actions {
+        margin-top: 30px;
+    }
+}

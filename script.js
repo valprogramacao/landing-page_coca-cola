@@ -23,3 +23,16 @@ navLinks.forEach(link => link.addEventListener('click', closeMenu));
 window.matchMedia('(min-width: 701px)').addEventListener('change', e => {
     if (e.matches) closeMenu();
 });
+
+// formulário de contato (só existe em contato.html)
+const contactForm = document.getElementById('contact-form');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', e => {
+        e.preventDefault(); // sem servidor: só mostra a confirmação
+        const nome = contactForm.nome.value.trim();
+        document.getElementById('form-msg').textContent =
+            `Obrigado, ${nome}! Sua mensagem foi recebida.`;
+        contactForm.reset();
+    });
+}
